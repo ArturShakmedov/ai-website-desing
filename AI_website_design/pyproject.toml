@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision2code-turboquant"
+version = "0.1.0"
+description = "Vision-to-Code transformer with TurboQuant optimization for limited VRAM"
+authors = [
+    {name = "ML Architect"},
+]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.20.0",
+    "datasets>=2.0.0",
+    "tokenizers>=0.12.0",
+    "numpy>=1.21.0",
+    "pillow>=8.0.0",
+    "tqdm>=4.62.0",
+    "accelerate>=0.12.0",
+    "bitsandbytes>=0.34.0",
+    "deepspeed>=0.7.0",
+    "scikit-image>=0.19.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.2.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.950",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vision2code_turboquant", "vision2code_turboquant.*"]
